@@ -1,0 +1,303 @@
+operand,class,fields,description
+Rd,int_reg,Rd[4:0],an integer register
+Rn,int_reg,Rn[9:5],an integer register
+Rm,int_reg,Rm[20:16],an integer register
+Rt,int_reg,Rt[4:0],an integer register
+Rt2,int_reg,Rt2[14:10],an integer register
+X16,int_reg,,X16
+Rt_LS64,int_reg,Rt[4:0],an integer register
+Rt_SP,int_reg,Rt[4:0],an integer or stack pointer register
+Rs,int_reg,Rs[20:16],an integer register
+Ra,int_reg,Ra[14:10],an integer register
+Rt_SYS,int_reg,Rt[4:0],an integer register
+Rd_SP,int_reg,Rd[4:0],an integer or stack pointer register
+Rn_SP,int_reg,Rn[9:5],an integer or stack pointer register
+Rm_SP,int_reg,Rm[20:16],an integer or stack pointer register
+PAIRREG,int_reg,,the second reg of a pair
+PAIRREG_OR_XZR,int_reg,,the second reg of a pair
+Rm_EXT,modified_reg,,an integer register with optional extension
+Rm_SFT,modified_reg,,an integer register with optional shift
+Fd,fp_reg,Rd[4:0],a floating-point register
+Fn,fp_reg,Rn[9:5],a floating-point register
+Fm,fp_reg,Rm[20:16],a floating-point register
+Fa,fp_reg,Ra[14:10],a floating-point register
+Ft,fp_reg,Rt[4:0],a floating-point register
+Ft2,fp_reg,Rt2[14:10],a floating-point register
+Sd,sisd_reg,Rd[4:0],a SIMD scalar register
+Sn,sisd_reg,Rn[9:5],a SIMD scalar register
+Sm,sisd_reg,Rm[20:16],a SIMD scalar register
+Va,simd_reg,Ra[14:10],a SIMD vector register
+Vd,simd_reg,Rd[4:0],a SIMD vector register
+Vn,simd_reg,Rn[9:5],a SIMD vector register
+Vm,simd_reg,Rm[20:16],a SIMD vector register
+VdD1,fp_reg,Rd[4:0],the top half of a 128-bit FP/SIMD register
+VnD1,fp_reg,Rn[9:5],the top half of a 128-bit FP/SIMD register
+Ed,simd_element,Rd[4:0],a SIMD vector element
+En,simd_element,Rn[9:5],a SIMD vector element
+Em,simd_element,Rm[20:16],a SIMD vector element
+Em16,simd_element,Rm[20:16],a SIMD vector element limited to V0-V15
+LVn,simd_reglist,Rn[9:5],a SIMD vector register list
+LVt,simd_reglist,,a SIMD vector register list
+LVt_AL,simd_reglist,,a SIMD vector register list
+LEt,simd_reglist,,a SIMD vector element list
+CRn,immediate,CRn[15:12],a 4-bit opcode field named for historical reasons C0 - C15
+CRm,immediate,CRm[11:8],a 4-bit opcode field named for historical reasons C0 - C15
+IDX,immediate,imm4_11[14:11],an immediate as the index of the least significant byte
+MASK,immediate,imm4_0[3:0],an immediate as the index of the least significant byte
+IMM_VLSL,immediate,,a left shift amount for an AdvSIMD register
+IMM_VLSR,immediate,,a right shift amount for an AdvSIMD register
+SIMD_IMM,immediate,,an immediate
+SIMD_IMM_SFT,immediate,,an 8-bit unsigned immediate with optional shift
+SIMD_FPIMM,immediate,,an 8-bit floating-point constant
+SHLL_IMM,immediate,,"an immediate shift amount of 8, 16 or 32"
+IMM0,immediate,,0
+FPIMM0,immediate,,0.0
+FPIMM,immediate,imm8[20:13],an 8-bit floating-point constant
+IMMR,immediate,immr[21:16],the right rotate amount
+IMMS,immediate,imm6_10[15:10],the leftmost bit number to be moved from the source
+WIDTH,immediate,imm6_10[15:10],the width of the bit-field
+IMM,immediate,imm6_10[15:10],an immediate
+IMM_2,immediate,imm6_15[20:15],an immediate
+UIMM3_OP1,immediate,op1[18:16],a 3-bit unsigned immediate
+UIMM3_OP2,immediate,op2[7:5],a 3-bit unsigned immediate
+UIMM4,immediate,CRm[11:8],a 4-bit unsigned immediate
+UIMM4_ADDG,immediate,imm4_10[13:10],a 4-bit unsigned Logical Address Tag modifier
+UIMM7,immediate,CRm[11:8] op2[7:5],a 7-bit unsigned immediate
+UIMM10,immediate,immr[21:16],a 10-bit unsigned multiple of 16
+BIT_NUM,immediate,b5[31] b40[23:19],the bit number to be tested
+EXCEPTION,immediate,imm16_5[20:5],a 16-bit unsigned immediate
+UNDEFINED,immediate,imm16_0[15:0],a 16-bit unsigned immediate
+CCMP_IMM,immediate,imm5[20:16],a 5-bit unsigned immediate
+SIMM5,immediate,imm5[20:16],a 5-bit signed immediate
+NZCV,immediate,nzcv[3:0],a flag bit specifier giving an alternative value for each flag
+LIMM,immediate,N[22] immr[21:16] imms[15:10],Logical immediate
+AIMM,immediate,shift[23:22] imm12[21:10],a 12-bit unsigned immediate with optional left shift of 12 bits
+HALF,immediate,imm16_5[20:5],a 16-bit immediate with optional left shift
+FBITS,immediate,scale[15:10],the number of bits after the binary point in the fixed-point value
+IMM_MOV,immediate,,an immediate
+IMM_ROT1,immediate,rotate1[12:11],a 2-bit rotation specifier for complex arithmetic operations
+IMM_ROT2,immediate,rotate2[14:13],a 2-bit rotation specifier for complex arithmetic operations
+IMM_ROT3,immediate,rotate3[12],a 1-bit rotation specifier for complex arithmetic operations
+COND,cond,,a condition
+COND1,cond,,"one of the standard conditions, excluding AL and NV."
+ADDR_ADRP,address,immhi[23:5] immlo[30:29],21-bit PC-relative address of a 4KB page
+ADDR_PCREL14,address,imm14[18:5],14-bit PC-relative address
+ADDR_PCREL19,address,imm19[23:5],19-bit PC-relative address
+ADDR_PCREL21,address,immhi[23:5] immlo[30:29],21-bit PC-relative address
+ADDR_PCREL26,address,imm26[25:0],26-bit PC-relative address
+ADDR_SIMPLE,address,,an address with base register (no offset)
+ADDR_REGOFF,address,,an address with register offset
+ADDR_SIMM7,address,imm7[21:15] index2[24],an address with 7-bit signed immediate offset
+ADDR_SIMM9,address,imm9[20:12] index[11],an address with 9-bit signed immediate offset
+ADDR_SIMM9_2,address,imm9[20:12] index[11],an address with 9-bit negative or unaligned immediate offset
+ADDR_SIMM10,address,Rn[9:5] S_imm10[22] imm9[20:12] index[11],"an address with an optional 10-bit scaled, signed immediate offset"
+ADDR_SIMM11,address,imm7[21:15] index2[24],an address with 11-bit signed immediate (multiple of 16) offset
+ADDR_UIMM12,address,Rn[9:5] imm12[21:10],"an address with scaled, unsigned immediate offset"
+ADDR_SIMM13,address,imm9[20:12] index[11],an address with 13-bit signed immediate (multiple of 16) offset
+SIMD_ADDR_SIMPLE,address,,an address with base register (no offset)
+ADDR_OFFSET,address,Rn[9:5] imm9[20:12] index[11],an address with an optional 8-bit signed immediate offset
+SIMD_ADDR_POST,address,,a post-indexed address with immediate or register increment
+SYSREG,system,,a system register
+SYSREG128,system,,a 128-bit system register
+PSTATEFIELD,system,,a PSTATE field name
+SYSREG_AT,system,,an address translation operation specifier
+SYSREG_DC,system,,a data cache maintenance operation specifier
+SYSREG_IC,system,,an instruction cache maintenance operation specifier
+SYSREG_TLBI,system,,a TBL invalidation operation specifier
+SYSREG_TLBIP,system,,a 128-bit TBL invalidation operation specifier
+SYSREG_SR,system,,a Speculation Restriction option name (RCTX)
+BARRIER,system,,a barrier option name
+BARRIER_DSB_NXS,system,,"the DSB nXS option qualifier name SY, ISH, NSH, OSH or an optional 5-bit unsigned immediate"
+BARRIER_ISB,system,,the ISB option name SY or an optional 4-bit unsigned immediate
+PRFOP,system,,a prefetch operation specifier
+RPRFMOP,system,imm1_15[15] imm2_12[13:12] imm3_0[2:0],a range prefetch operation specifier
+BARRIER_PSB,system,,the PSB/TSB option name CSYNC
+BARRIER_GCSB,system,,the GCSB option name DSYNC
+BTI_TARGET,system,,BTI targets j/c/jc
+LSE128_Rt,int_reg,LSE128_Rt[4:0],an integer register
+LSE128_Rt2,int_reg,LSE128_Rt2[20:16],an integer register
+SVE_ADDR_RI_S4x16,address,Rn[9:5],"an address with a 4-bit signed offset, multiplied by 16"
+SVE_ADDR_RI_S4x32,address,Rn[9:5],"an address with a 4-bit signed offset, multiplied by 32"
+SVE_ADDR_RI_S4xVL,address,Rn[9:5],"an address with a 4-bit signed offset, multiplied by VL"
+SVE_ADDR_RI_S4x2xVL,address,Rn[9:5],"an address with a 4-bit signed offset, multiplied by 2*VL"
+SVE_ADDR_RI_S4x3xVL,address,Rn[9:5],"an address with a 4-bit signed offset, multiplied by 3*VL"
+SVE_ADDR_RI_S4x4xVL,address,Rn[9:5],"an address with a 4-bit signed offset, multiplied by 4*VL"
+SVE_ADDR_RI_S6xVL,address,Rn[9:5],"an address with a 6-bit signed offset, multiplied by VL"
+SVE_ADDR_RI_S9xVL,address,Rn[9:5],"an address with a 9-bit signed offset, multiplied by VL"
+SVE_ADDR_RI_U6,address,Rn[9:5],an address with a 6-bit unsigned offset
+SVE_ADDR_RI_U6x2,address,Rn[9:5],"an address with a 6-bit unsigned offset, multiplied by 2"
+SVE_ADDR_RI_U6x4,address,Rn[9:5],"an address with a 6-bit unsigned offset, multiplied by 4"
+SVE_ADDR_RI_U6x8,address,Rn[9:5],"an address with a 6-bit unsigned offset, multiplied by 8"
+SVE_ADDR_R,address,Rn[9:5] Rm[20:16],an address with an optional scalar register offset
+SVE_ADDR_RR,address,Rn[9:5] Rm[20:16],an address with a scalar register offset
+SVE_ADDR_RR_LSL1,address,Rn[9:5] Rm[20:16],an address with a scalar register offset
+SVE_ADDR_RR_LSL2,address,Rn[9:5] Rm[20:16],an address with a scalar register offset
+SVE_ADDR_RR_LSL3,address,Rn[9:5] Rm[20:16],an address with a scalar register offset
+SVE_ADDR_RR_LSL4,address,Rn[9:5] Rm[20:16],an address with a scalar register offset
+SVE_ADDR_RX,address,Rn[9:5] Rm[20:16],an address with a scalar register offset
+SVE_ADDR_RX_LSL1,address,Rn[9:5] Rm[20:16],an address with a scalar register offset
+SVE_ADDR_RX_LSL2,address,Rn[9:5] Rm[20:16],an address with a scalar register offset
+SVE_ADDR_RX_LSL3,address,Rn[9:5] Rm[20:16],an address with a scalar register offset
+SVE_ADDR_ZX,address,SVE_Zn[9:5] Rm[20:16],vector of address with a scalar register offset
+SVE_ADDR_RZ,address,Rn[9:5] SVE_Zm_16[20:16],an address with a vector register offset
+SVE_ADDR_RZ_LSL1,address,Rn[9:5] SVE_Zm_16[20:16],an address with a vector register offset
+SVE_ADDR_RZ_LSL2,address,Rn[9:5] SVE_Zm_16[20:16],an address with a vector register offset
+SVE_ADDR_RZ_LSL3,address,Rn[9:5] SVE_Zm_16[20:16],an address with a vector register offset
+SVE_ADDR_RZ_XTW_14,address,Rn[9:5] SVE_Zm_16[20:16] SVE_xs_14[14],an address with a vector register offset
+SVE_ADDR_RZ_XTW_22,address,Rn[9:5] SVE_Zm_16[20:16] SVE_xs_22[22],an address with a vector register offset
+SVE_ADDR_RZ_XTW1_14,address,Rn[9:5] SVE_Zm_16[20:16] SVE_xs_14[14],an address with a vector register offset
+SVE_ADDR_RZ_XTW1_22,address,Rn[9:5] SVE_Zm_16[20:16] SVE_xs_22[22],an address with a vector register offset
+SVE_ADDR_RZ_XTW2_14,address,Rn[9:5] SVE_Zm_16[20:16] SVE_xs_14[14],an address with a vector register offset
+SVE_ADDR_RZ_XTW2_22,address,Rn[9:5] SVE_Zm_16[20:16] SVE_xs_22[22],an address with a vector register offset
+SVE_ADDR_RZ_XTW3_14,address,Rn[9:5] SVE_Zm_16[20:16] SVE_xs_14[14],an address with a vector register offset
+SVE_ADDR_RZ_XTW3_22,address,Rn[9:5] SVE_Zm_16[20:16] SVE_xs_22[22],an address with a vector register offset
+SVE_ADDR_ZI_U5,address,SVE_Zn[9:5],an address with a 5-bit unsigned offset
+SVE_ADDR_ZI_U5x2,address,SVE_Zn[9:5],"an address with a 5-bit unsigned offset, multiplied by 2"
+SVE_ADDR_ZI_U5x4,address,SVE_Zn[9:5],"an address with a 5-bit unsigned offset, multiplied by 4"
+SVE_ADDR_ZI_U5x8,address,SVE_Zn[9:5],"an address with a 5-bit unsigned offset, multiplied by 8"
+SVE_ADDR_ZZ_LSL,address,SVE_Zn[9:5] SVE_Zm_16[20:16],an address with a vector register offset
+SVE_ADDR_ZZ_SXTW,address,SVE_Zn[9:5] SVE_Zm_16[20:16],an address with a vector register offset
+SVE_ADDR_ZZ_UXTW,address,SVE_Zn[9:5] SVE_Zm_16[20:16],an address with a vector register offset
+SVE_AIMM,immediate,SVE_imm9[13:5],a 9-bit unsigned arithmetic operand
+SVE_ASIMM,immediate,SVE_imm9[13:5],a 9-bit signed arithmetic operand
+SVE_FPIMM8,immediate,SVE_imm8[12:5],an 8-bit floating-point immediate
+SVE_I1_HALF_ONE,immediate,SVE_i1[5],either 0.5 or 1.0
+SVE_I1_HALF_TWO,immediate,SVE_i1[5],either 0.5 or 2.0
+SVE_I1_ZERO_ONE,immediate,SVE_i1[5],either 0.0 or 1.0
+SVE_IMM_ROT1,immediate,SVE_rot1[16],a 1-bit rotation specifier for complex arithmetic operations
+SVE_IMM_ROT2,immediate,SVE_rot2[11:10],a 2-bit rotation specifier for complex arithmetic operations
+SVE_IMM_ROT3,immediate,SVE_rot3[10],a 1-bit rotation specifier for complex arithmetic operations
+SVE_INV_LIMM,immediate,SVE_N[17] SVE_immr[16:11] SVE_imms[10:5],an inverted 13-bit logical immediate
+SVE_LIMM,immediate,SVE_N[17] SVE_immr[16:11] SVE_imms[10:5],a 13-bit logical immediate
+SVE_LIMM_MOV,immediate,SVE_N[17] SVE_immr[16:11] SVE_imms[10:5],a 13-bit logical move immediate
+SVE_PATTERN,immediate,SVE_pattern[9:5],an enumeration value such as POW2
+SVE_PATTERN_SCALED,immediate,SVE_pattern[9:5],an enumeration value such as POW2
+SVE_PRFOP,immediate,SVE_prfop[3:0],an enumeration value such as PLDL1KEEP
+SVE_Pd,pred_reg,SVE_Pd[3:0],an SVE predicate register
+SVE_PNd,pred_reg,SVE_Pd[3:0],an SVE predicate-as-counter register
+SVE_Pg3,pred_reg,SVE_Pg3[12:10],an SVE predicate register
+SVE_Pg4_5,pred_reg,SVE_Pg4_5[8:5],an SVE predicate register
+SVE_Pg4_10,pred_reg,SVE_Pg4_10[13:10],an SVE predicate register
+SVE_PNg4_10,pred_reg,SVE_Pg4_10[13:10],an SVE predicate-as-counter register
+SVE_Pg4_16,pred_reg,SVE_Pg4_16[19:16],an SVE predicate register
+SVE_Pm,pred_reg,SVE_Pm[19:16],an SVE predicate register
+SVE_Pn,pred_reg,SVE_Pn[8:5],an SVE predicate register
+SVE_PNn,pred_reg,SVE_Pn[8:5],an SVE predicate register
+SVE_Pt,pred_reg,SVE_Pt[3:0],an SVE predicate register
+SVE_PNt,pred_reg,SVE_Pt[3:0],an SVE predicate register
+SVE_Rm,int_reg,SVE_Rm[9:5],an integer register or zero
+SVE_Rn_SP,int_reg,SVE_Rn[20:16],an integer register or SP
+SVE_SHLIMM_PRED,immediate,SVE_tszh[23:22] SVE_imm5[9:5],a shift-left immediate operand
+SVE_SHLIMM_UNPRED,immediate,SVE_tszh[23:22] imm5[20:16],a shift-left immediate operand
+SVE_SHLIMM_UNPRED_22,immediate,SVE_sz[22] SVE_tszl_19[20:19] SVE_imm3[18:16],a shift-left immediate operand
+SVE_SHRIMM_PRED,immediate,SVE_tszh[23:22] SVE_imm5[9:5],a shift-right immediate operand
+SVE_SHRIMM_UNPRED,immediate,SVE_tszh[23:22] imm5[20:16],a shift-right immediate operand
+SVE_SHRIMM_UNPRED_22,immediate,SVE_sz[22] SVE_tszl_19[20:19] SVE_imm3[18:16],a shift-right immediate operand
+SVE_SIMM5,immediate,SVE_imm5[9:5],a 5-bit signed immediate
+SVE_SIMM5B,immediate,SVE_imm5b[20:16],a 5-bit signed immediate
+SVE_SIMM6,immediate,SVE_imms[10:5],a 6-bit signed immediate
+SVE_SIMM8,immediate,SVE_imm8[12:5],an 8-bit signed immediate
+SVE_UIMM3,immediate,SVE_imm3[18:16],a 3-bit unsigned immediate
+SVE_UIMM7,immediate,SVE_imm7[20:14],a 7-bit unsigned immediate
+SVE_UIMM8,immediate,SVE_imm8[12:5],an 8-bit unsigned immediate
+SVE_UIMM8_53,immediate,imm5[20:16] imm3_10[12:10],an 8-bit unsigned immediate
+SVE_VZn,simd_reg,SVE_Zn[9:5],a SIMD register
+SVE_Vd,simd_reg,SVE_Vd[4:0],a SIMD register
+SVE_Vm,simd_reg,SVE_Vm[9:5],a SIMD register
+SVE_Vn,simd_reg,SVE_Vn[9:5],a SIMD register
+SME_ZA_array_vrsb_1,za_access,SME_V[15] SME_Rv[14:13] off3[7:5],ZA0 tile
+SME_ZA_array_vrsh_1,za_access,SME_V[15] SME_Rv[14:13] ZAn_1[7] off2[6:5],1 bit ZA tile
+SME_ZA_array_vrss_1,za_access,SME_V[15] SME_Rv[14:13] ZAn_2[7:6] ol[5],2 ZA tile
+SME_ZA_array_vrsd_1,za_access,SME_V[15] SME_Rv[14:13] ZAn_3[7:5],3 ZA tile
+SME_ZA_array_vrsb_2,za_access,SME_V[15] SME_Rv[14:13] off2[6:5],ZA0 tile
+SME_ZA_array_vrsh_2,za_access,SME_V[15] SME_Rv[14:13] ZAn[6] ol[5],1 bit ZA tile
+SME_ZA_array_vrss_2,za_access,SME_V[15] SME_Rv[14:13] off2[6:5],2 bit ZA tile
+SME_ZA_array_vrsd_2,za_access,SME_V[15] SME_Rv[14:13] ZAn_3[7:5],3 bit ZA tile
+SVE_Za_5,sve_reg,SVE_Za_5[9:5],an SVE vector register
+SVE_Za_16,sve_reg,SVE_Za_16[20:16],an SVE vector register
+SVE_Zd,sve_reg,SVE_Zd[4:0],an SVE vector register
+SVE_Zm_5,sve_reg,SVE_Zm_5[9:5],an SVE vector register
+SVE_Zm_16,sve_reg,SVE_Zm_16[20:16],an SVE vector register
+SVE_Zm3_INDEX,sve_reg,SVE_Zm_16[20:16],an indexed SVE vector register
+SVE_Zm3_11_INDEX,sve_reg,SVE_i3h2[20:19] SVE_i3l[11] SVE_imm3[18:16],an indexed SVE vector register
+SVE_Zm3_19_INDEX,sve_reg,imm2_19[20:19] SVE_imm3[18:16],an indexed SVE vector register
+SVE_Zm3_22_INDEX,sve_reg,SVE_i3h[22] SVE_Zm_16[20:16],an indexed SVE vector register
+SVE_Zm4_11_INDEX,sve_reg,SVE_i2h[20] SVE_i3l[11] SVE_imm4[19:16],an indexed SVE vector register
+SVE_Zm_imm4,sve_reg,SVE_Zm_5[9:5] SVE_imm4[19:16],an 4bit indexed SVE vector register
+SVE_Zm4_INDEX,sve_reg,SVE_Zm_16[20:16],an indexed SVE vector register
+SVE_Zn,sve_reg,SVE_Zn[9:5],an SVE vector register
+SVE_Zn_5_INDEX,sve_reg,SVE_Zn[9:5] SVE_i2h[20] SVE_tsz[19:16],a 5 bit idexed SVE vector register
+SVE_Zn_INDEX,sve_reg,SVE_Zn[9:5],an indexed SVE vector register
+SVE_ZnxN,sve_reglist,SVE_Zn[9:5],a list of SVE vector registers
+SVE_Zt,sve_reg,SVE_Zt[4:0],an SVE vector register
+SVE_ZtxN,sve_reglist,SVE_Zt[4:0],a list of SVE vector registers
+SME_Zdnx2,sve_reglist,SME_Zdn2[4:1],a list of SVE vector registers
+SME_Zdnx4,sve_reglist,SME_Zdn4[4:2],a list of SVE vector registers
+SME_Zm,sve_reg,SME_Zm[19:16],an SVE vector register
+SME_Zmx2,sve_reglist,SME_Zm2[20:17],a list of SVE vector registers
+SME_Zmx4,sve_reglist,SME_Zm4[20:18],a list of SVE vector registers
+SME_Znx2,sve_reglist,SME_Zn2[9:6],a list of SVE vector registers
+SME_Znx4,sve_reglist,SME_Zn4[9:7],a list of SVE vector registers
+SME_Ztx2_STRIDED,sve_reglist,SME_ZtT[4] SME_Zt3[2:0],a list of SVE vector registers
+SME_Ztx4_STRIDED,sve_reglist,SME_ZtT[4] SME_Zt2[1:0],a list of SVE vector registers
+SME_ZAda_2b,sve_reg,SME_ZAda_2b[1:0],an SME ZA tile ZA0-ZA3
+SME_ZAda_3b,sve_reg,SME_ZAda_3b[2:0],an SME ZA tile ZA0-ZA7
+SME_ZA_HV_idx_src,za_access,SME_size_22[23:22] SME_Q[16] SME_V[15] SME_Rv[14:13] imm4_5[8:5],an SME horizontal or vertical vector access register
+SME_ZA_HV_idx_srcxN,za_access,SME_V[15] SME_Rv[14:13] imm3_5[7:5],an SME horizontal or vertical vector access register
+SME_ZA_HV_idx_dest,za_access,SME_size_22[23:22] SME_Q[16] SME_V[15] SME_Rv[14:13] imm4_0[3:0],an SME horizontal or vertical vector access register
+SME_ZA_HV_idx_destxN,za_access,SME_V[15] SME_Rv[14:13] imm3_0[2:0],an SME horizontal or vertical vector access register
+SME_Pdx2,sve_reglist,SME_Pdx2[3:1],a list of SVE predicate registers
+SME_PdxN,sve_reglist,SVE_Pd[3:0],a list of SVE predicate registers
+SME_Pm,pred_reg,SME_Pm[15:13],an SVE predicate register
+SME_PNd3,pred_reg,SME_PNd3[2:0],an SVE predicate-as-counter register
+SME_PNg3,pred_reg,SVE_Pg3[12:10],an SVE predicate-as-counter register
+SME_PNn,pred_reg,SVE_Pn[8:5],an SVE predicate-as-counter register
+SME_PNn3_INDEX1,sve_reg,SME_PNn3[7:5] imm1_8[8],an indexed SVE predicate-as-counter register
+SME_PNn3_INDEX2,sve_reg,SME_PNn3[7:5] imm2_8[9:8],an indexed SVE predicate-as-counter register
+SME_list_of_64bit_tiles,sve_reg,SME_zero_mask[7:0],a list of 64-bit ZA element tiles
+SME_ZA_HV_idx_ldstr,za_access,SME_size_22[23:22] index2[24] SME_V[15] SME_Rv[14:13] imm4_0[3:0],an SME horizontal or vertical vector access register
+SME_ZA_array_off1x4,za_access,SME_Rv[14:13] imm1_0[0],ZA array
+SME_ZA_array_off2x2,za_access,SME_Rv[14:13] imm2_0[1:0],ZA array
+SME_ZA_array_off2x4,za_access,SME_Rv[14:13] imm2_0[1:0],ZA array
+SME_ZA_array_off3_0,za_access,SME_Rv[14:13] imm3_0[2:0],ZA array
+SME_ZA_array_off3_5,za_access,SME_Rv[14:13] imm3_5[7:5],ZA array
+SME_ZA_array_off3x2,za_access,SME_Rv[14:13] imm3_0[2:0],ZA array
+SME_ZA_array_off4,za_access,SME_Rv[14:13] imm4_0[3:0],ZA array
+SME_ADDR_RI_U4xVL,address,Rn[9:5] imm4_0[3:0],memory offset
+SME_SM_ZA,address,CRm[11:8],streaming mode
+SME_PnT_Wm_imm,sve_reg,SME_Rm[17:16] SVE_Pn[8:5] SME_i1[23] SME_tszh[22] SME_tszl[20:18],Source scalable predicate register with index 
+SME_SHRIMM4,immediate,SVE_imm4[19:16],a shift-right immediate operand
+SME_SHRIMM5,immediate,SVE_tszh[23:22] SVE_imm5b[20:16],a shift-right immediate operand
+SME_Zm_INDEX1,sve_reg,SME_Zm[19:16] imm1_10[10],an indexed SVE vector register
+SME_Zm_INDEX2,sve_reg,SME_Zm[19:16] imm2_10[11:10],an indexed SVE vector register
+SME_Zm_INDEX3_1,sve_reg,SME_Zm[19:16] imm1_10[10] imm2_1[2:1],an indexed SVE vector register
+SME_Zm_INDEX3_2,sve_reg,SME_Zm[19:16] imm2_10[11:10] imm1_2[2],an indexed SVE vector register
+SME_Zm_INDEX3_10,sve_reg,SME_Zm[19:16] imm1_15[15] imm2_10[11:10],an indexed SVE vector register
+SME_Zm_INDEX4_1,sve_reg,SME_Zm[19:16] imm2_10[11:10] imm2_1[2:1],an indexed SVE vector register
+SME_Zm_INDEX4_10,sve_reg,SME_Zm[19:16] imm1_15[15] imm3_10[12:10],an indexed SVE vector register
+SME_Zn_INDEX1_16,sve_reg,SVE_Zn[9:5] imm1_16[16],an indexed SVE vector register
+SME_Zn_INDEX2_15,sve_reg,SVE_Zn[9:5] imm2_15[16:15],an indexed SVE vector register
+SME_Zn_INDEX2_16,sve_reg,SVE_Zn[9:5] imm2_16[17:16],an indexed SVE vector register
+SME_Zn_INDEX3_14,sve_reg,SVE_Zn[9:5] imm3_14[16:14],an indexed SVE vector register
+SME_Zn_INDEX3_15,sve_reg,SVE_Zn[9:5] imm3_15[17:15],an indexed SVE vector register
+SME_Zn_INDEX4_14,sve_reg,SVE_Zn[9:5] imm4_14[17:14],an indexed SVE vector register
+SME_VLxN_10,immediate,SME_VL_10[10],VLx2 or VLx4
+SME_VLxN_13,immediate,SME_VL_13[13],VLx2 or VLx4
+SME_ZT0,system,,ZT0
+SME_ZT0_INDEX,immediate,imm3_12[14:12],a ZT0 index
+SME_ZT0_LIST,system,,{ ZT0 }
+TME_UIMM16,immediate,imm16_5[20:5],a 16-bit unsigned immediate for TME tcancel
+SM3_IMM2,simd_element,SM3_imm2[13:12],an indexed SM3 vector immediate
+MOPS_ADDR_Rd,int_reg,Rd[4:0],a register destination address with writeback
+MOPS_ADDR_Rs,int_reg,Rs[20:16],a register source address with writeback
+MOPS_WB_Rd,int_reg,Rn[9:5],an integer register with writeback
+CSSC_SIMM8,immediate,CSSC_imm8[17:10],an 8-bit signed immediate
+CSSC_UIMM8,immediate,CSSC_imm8[17:10],an 8-bit unsigned immediate
+SME_Zt2,sve_reglist,SVE_Zt[4:0],a list of 2 SVE vector registers
+SME_Zt3,sve_reglist,SVE_Zt[4:0],a list of 3 SVE vector registers
+SME_Zt4,sve_reglist,SVE_Zt[4:0],a list of 4 SVE vector registers
+RCPC3_ADDR_OPT_POSTIND,address,opc2[15:12],an address with post-incrementing by ammount of loaded bytes
+RCPC3_ADDR_OPT_PREIND_WB,address,opc2[15:12],an address with pre-incrementing with write-back by ammount of stored bytes
+RCPC3_ADDR_POSTIND,address,,an address with post-incrementing by ammount of loaded bytes
+RCPC3_ADDR_PREIND_WB,address,,an address with pre-incrementing with write-back by ammount of stored bytes
+RCPC3_ADDR_OFFSET,address,Rn[9:5] imm9[20:12],an address with an optional 8-bit signed immediate offset

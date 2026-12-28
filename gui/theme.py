@@ -1,0 +1,13 @@
+BACKGROUND = ("#150e26", "#2a1a4d")
+SURFACE = "#33235a"
+SURFACE_ACTIVE = "#48327c"
+ACCENT = "#a98bea"
+TEXT = "#f1ecfd"
+MUTED = "#8f7fb8"
+LINKS = {"next": "#6f5ba3", "jump": "#c9b3ff", "call": "#8c9bf0"}
+SECTION = "#6610091f"
+BORDER = "#4a3a75"
+PARTS = {"opcode": "#c9b3ff", "register": "#8c9bf0", "immediate": "#cf9df0", "option": "#8cc4f0", "unused": "#8f7fb8"}
+ERROR = "#ff5f73"
+ERROR_SURFACE = "#3b1433"
+ERROR_ACTIVE = "#6b2142"

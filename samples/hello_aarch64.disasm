@@ -1,0 +1,49 @@
+
+Disassembly of section .text:
+
+0000000000210168 <add>:
+  210168:	0b000020 	add	w0, w1, w0
+  21016c:	d65f03c0 	ret
+
+0000000000210170 <square>:
+  210170:	1b007c00 	mul	w0, w0, w0
+  210174:	d65f03c0 	ret
+
+0000000000210178 <main>:
+  210178:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+  21017c:	90000088 	adrp	x8, 220000 <_start+0xfe44>
+  210180:	910003fd 	mov	x29, sp
+  210184:	b9420500 	ldr	w0, [x8, #516]
+  210188:	97fffffa 	bl	210170 <square>
+  21018c:	52800021 	mov	w1, #0x1
+  210190:	97fffff6 	bl	210168 <add>
+  210194:	2a0003e3 	mov	w3, w0
+  210198:	52800020 	mov	w0, #0x1
+  21019c:	d503201f 	nop
+  2101a0:	10f7fdc1 	adr	x1, 200158 <msg>
+  2101a4:	528001e2 	mov	w2, #0xf
+  2101a8:	52800808 	mov	w8, #0x40
+  2101ac:	d4000001 	svc	#0x0
+  2101b0:	2a0303e0 	mov	w0, w3
+  2101b4:	a8c17bfd 	ldp	x29, x30, [sp], #16
+  2101b8:	d65f03c0 	ret
+
+00000000002101bc <_start>:
+  2101bc:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+  2101c0:	90000088 	adrp	x8, 220000 <_start+0xfe44>
+  2101c4:	910003fd 	mov	x29, sp
+  2101c8:	b9420500 	ldr	w0, [x8, #516]
+  2101cc:	97ffffe9 	bl	210170 <square>
+  2101d0:	52800021 	mov	w1, #0x1
+  2101d4:	97ffffe5 	bl	210168 <add>
+  2101d8:	2a0003e9 	mov	w9, w0
+  2101dc:	52800020 	mov	w0, #0x1
+  2101e0:	d503201f 	nop
+  2101e4:	10f7fba1 	adr	x1, 200158 <msg>
+  2101e8:	528001e2 	mov	w2, #0xf
+  2101ec:	52800808 	mov	w8, #0x40
+  2101f0:	d4000001 	svc	#0x0
+  2101f4:	52800ba8 	mov	w8, #0x5d
+  2101f8:	93407d20 	sxtw	x0, w9
+  2101fc:	d4000001 	svc	#0x0
+  210200:	14000000 	b	210200 <_start+0x44>

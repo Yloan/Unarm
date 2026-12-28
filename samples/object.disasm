@@ -1,0 +1,23 @@
+
+Disassembly of section .text:
+
+0000000000000000 <helper>:
+       0:	11000400 	add	w0, w0, #0x1
+       4:	d65f03c0 	ret
+
+0000000000000008 <other>:
+       8:	17fffffe 	b	0 <helper>
+       c:	54ffffe1 	b.ne	8 <other>
+      10:	361fffa0 	tbz	w0, #3, 4 <helper+0x4>
+
+Disassembly of section .text.startup:
+
+0000000000000000 <main>:
+       0:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+       4:	910003fd 	mov	x29, sp
+       8:	d503201f 	nop
+       c:	d503201f 	nop
+      10:	d503201f 	nop
+      14:	35000000 	cbnz	w0, 14 <main+0x14>
+      18:	a8c17bfd 	ldp	x29, x30, [sp], #16
+      1c:	d65f03c0 	ret

@@ -1,0 +1,18 @@
+# Style du projet : base LLVM, indentation 4, lignes de 100 colonnes.
+# Formater un fichier :   clang-format -i src/elf.c
+# Tout le projet :        clang-format -i disassembler/src/*.c disassembler/include/*.h
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 100
+PointerAlignment: Right
+BreakBeforeBraces: Attach
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: None
+AllowShortBlocksOnASingleLine: Never
+AlignConsecutiveMacros: Consecutive
+AlignTrailingComments: true
+IndentCaseLabels: true
+SortIncludes: Never
+IncludeBlocks: Preserve
+MaxEmptyLinesToKeep: 1

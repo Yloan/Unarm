@@ -1,0 +1,95 @@
+
+Disassembly of section .text:
+
+0000000000400000 <_start>:
+  400000:	910003fd 	mov	x29, sp
+  400004:	9100003f 	mov	sp, x1
+  400008:	91000041 	add	x1, x2, #0x0
+  40000c:	f100401f 	cmp	x0, #0x10
+  400010:	6b02083f 	cmp	w1, w2, lsl #2
+  400014:	eb2263ff 	cmp	sp, x2
+  400018:	eb24007f 	cmp	x3, w4, uxtb
+  40001c:	eb0103ff 	cmp	xzr, x1
+  400020:	3100041f 	cmn	w0, #0x1
+  400024:	ab02003f 	cmn	x1, x2
+  400028:	cb0103e0 	neg	x0, x1
+  40002c:	6b8313e2 	negs	w2, w3, asr #4
+  400030:	da0503e4 	ngc	x4, x5
+  400034:	7a0703e6 	ngcs	w6, w7
+  400038:	cb090107 	sub	x7, x8, x9
+  40003c:	8b226fff 	add	sp, sp, x2, lsl #3
+  400040:	aa0103e0 	mov	x0, x1
+  400044:	2a010fe0 	orr	w0, wzr, w1, lsl #3
+  400048:	3204cfe2 	mov	w2, #0xf0f0f0f0
+  40004c:	b2401fe3 	orr	x3, xzr, #0xff
+  400050:	32103fe4 	orr	w4, wzr, #0xffff0000
+  400054:	b2401fff 	mov	sp, #0xff
+  400058:	aa2603e5 	mvn	x5, x6
+  40005c:	2a680be7 	mvn	w7, w8, lsr #2
+  400060:	f240001f 	tst	x0, #0x1
+  400064:	6a02003f 	tst	w1, w2
+  400068:	ea050083 	ands	x3, x4, x5
+  40006c:	52800540 	mov	w0, #0x2a
+  400070:	d2b7dde1 	mov	x1, #0xbeef0000
+  400074:	52a00002 	movz	w2, #0x0, lsl #16
+  400078:	12800003 	mov	w3, #0xffffffff
+  40007c:	92800004 	mov	x4, #0xffffffffffffffff
+  400080:	128000a5 	mov	w5, #0xfffffffa
+  400084:	92c00246 	mov	x6, #0xffffffedffffffff
+  400088:	129fffe7 	movn	w7, #0xffff
+  40008c:	929fffe8 	mov	x8, #0xffffffffffff0000
+  400090:	f2fbd5a9 	movk	x9, #0xdead, lsl #48
+  400094:	13001c20 	sxtb	w0, w1
+  400098:	93403c62 	sxth	x2, w3
+  40009c:	93407ca4 	sxtw	x4, w5
+  4000a0:	13037ce6 	asr	w6, w7, #3
+  4000a4:	937c1d28 	sbfiz	x8, x9, #4, #8
+  4000a8:	93442d6a 	sbfx	x10, x11, #4, #8
+  4000ac:	53001c20 	uxtb	w0, w1
+  4000b0:	53003c62 	uxth	w2, w3
+  4000b4:	d3401ca4 	ubfx	x4, x5, #0, #8
+  4000b8:	d343fce6 	lsr	x6, x7, #3
+  4000bc:	d37df128 	lsl	x8, x9, #3
+  4000c0:	531c1d6a 	ubfiz	w10, w11, #4, #8
+  4000c4:	53042dac 	ubfx	w12, w13, #4, #8
+  4000c8:	b3781c20 	bfi	x0, x1, #8, #8
+  4000cc:	33042c62 	bfxil	w2, w3, #4, #8
+  4000d0:	331d0fe4 	bfc	w4, #3, #4
+  4000d4:	13811420 	ror	w0, w1, #5
+  4000d8:	93c41462 	extr	x2, x3, x4, #5
+  4000dc:	9ac22020 	lsl	x0, x1, x2
+  4000e0:	1ac52483 	lsr	w3, w4, w5
+  4000e4:	9ac828e6 	asr	x6, x7, x8
+  4000e8:	1acb2d49 	ror	w9, w10, w11
+  4000ec:	1a9f17e0 	cset	w0, eq
+  4000f0:	9a820441 	cinc	x1, x2, ne
+  4000f4:	9a850483 	csinc	x3, x4, x5, eq
+  4000f8:	1a9f04e6 	csinc	w6, w7, wzr, eq
+  4000fc:	1a9fe7e8 	csinc	w8, wzr, wzr, al
+  400100:	da9fb3e9 	csetm	x9, ge
+  400104:	5a8b816a 	cinv	w10, w11, ls
+  400108:	da8da5ac 	cneg	x12, x13, lt
+  40010c:	5a9f07ee 	cneg	w14, wzr, ne
+  400110:	9b027c20 	mul	x0, x1, x2
+  400114:	1b05fc83 	mneg	w3, w4, w5
+  400118:	9b287ce6 	smull	x6, w7, w8
+  40011c:	9bab7d49 	umull	x9, w10, w11
+  400120:	9b2efdac 	smnegl	x12, w13, w14
+  400124:	9bb1fe0f 	umnegl	x15, w16, w17
+  400128:	9b020c20 	madd	x0, x1, x2, x3
+
+000000000040012c <hints>:
+  40012c:	d503201f 	nop
+  400130:	d503203f 	yield
+  400134:	d503205f 	wfe
+  400138:	d503207f 	wfi
+  40013c:	d503209f 	sev
+  400140:	d50320bf 	sevl
+  400144:	d503233f 	paciasp
+  400148:	d50323bf 	autiasp
+  40014c:	d503245f 	bti	c
+  400150:	d503265f 	hint	#0x32
+  400154:	17ffffab 	b	400000 <_start>
+  400158:	94000002 	bl	400160 <hints+0x34>
+  40015c:	b4fffe80 	cbz	x0, 40012c <hints>
+  400160:	d65f03c0 	ret

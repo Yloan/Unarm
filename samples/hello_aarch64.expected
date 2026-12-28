@@ -1,0 +1,39 @@
+  210168:	0b000020 	add	w0, w1, w0
+  21016c:	d65f03c0 	ret
+  210170:	1b007c00 	madd	w0, w0, w0, wzr
+  210174:	d65f03c0 	ret
+  210178:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+  21017c:	90000088 	adrp	x8, 220000
+  210180:	910003fd 	add	x29, sp, #0x0
+  210184:	b9420500 	ldr	w0, [x8, #516]
+  210188:	97fffffa 	bl	210170
+  21018c:	52800021 	movz	w1, #0x1
+  210190:	97fffff6 	bl	210168
+  210194:	2a0003e3 	orr	w3, wzr, w0
+  210198:	52800020 	movz	w0, #0x1
+  21019c:	d503201f 	hint	#0x0
+  2101a0:	10f7fdc1 	adr	x1, 200158
+  2101a4:	528001e2 	movz	w2, #0xf
+  2101a8:	52800808 	movz	w8, #0x40
+  2101ac:	d4000001 	svc	#0x0
+  2101b0:	2a0303e0 	orr	w0, wzr, w3
+  2101b4:	a8c17bfd 	ldp	x29, x30, [sp], #16
+  2101b8:	d65f03c0 	ret
+  2101bc:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+  2101c0:	90000088 	adrp	x8, 220000
+  2101c4:	910003fd 	add	x29, sp, #0x0
+  2101c8:	b9420500 	ldr	w0, [x8, #516]
+  2101cc:	97ffffe9 	bl	210170
+  2101d0:	52800021 	movz	w1, #0x1
+  2101d4:	97ffffe5 	bl	210168
+  2101d8:	2a0003e9 	orr	w9, wzr, w0
+  2101dc:	52800020 	movz	w0, #0x1
+  2101e0:	d503201f 	hint	#0x0
+  2101e4:	10f7fba1 	adr	x1, 200158
+  2101e8:	528001e2 	movz	w2, #0xf
+  2101ec:	52800808 	movz	w8, #0x40
+  2101f0:	d4000001 	svc	#0x0
+  2101f4:	52800ba8 	movz	w8, #0x5d
+  2101f8:	93407d20 	sbfm	x0, x9, #0, #31
+  2101fc:	d4000001 	svc	#0x0
+  210200:	14000000 	b	210200
